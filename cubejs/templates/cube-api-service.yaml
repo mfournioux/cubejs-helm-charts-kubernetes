@@ -11,5 +11,11 @@ spec:
       targetPort: {{ .Values.cubeApi.service.port }}
       protocol: TCP
       name: http
+    {{- if .Values.cubeApi.sqlApi.enabled }}
+    - port: {{ .Values.cubeApi.sqlApi.port }}
+      targetPort: {{ .Values.cubeApi.sqlApi.port }}
+      protocol: TCP
+      name: sql-api
+    {{- end }}
   selector:
     cubejsApp: cubeApi

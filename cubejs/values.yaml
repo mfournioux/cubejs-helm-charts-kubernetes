@@ -3,7 +3,7 @@
 # Declare variables to be passed into your templates.
 
 namespace: "cubejs"
-annotations: {reloader.stakater.com/auto: "true"}
+annotations: {}
 
 cubeReplicas:
   cubeApi: 3
@@ -54,6 +54,12 @@ cubeApi:
     type: ClusterIP
     port: 4000
     service_port: 4000
+  sqlApi:
+    # Enable Cube's SQL API (PostgreSQL wire protocol, CUBEJS_PG_SQL_PORT).
+    # Allows any SQL client (psql, DBeaver, etc.) to query Cube directly.
+    # Set CUBEJS_PG_SQL_PORT in env vars to match the port value below.
+    enabled: false
+    port: 15432
   replicas: 3  
   configmap: 
     name: cubeapi-cm  
@@ -170,3 +176,8 @@ nodeSelector: {}
 tolerations: []
 
 affinity: {}
+
+# Access mode for PersistentVolumeClaims (cubeapi-pvc and cubestore-pvc).
+# Use ReadWriteMany when running multiple cube-api replicas spread across nodes
+# (requires a storage class that supports RWX, e.g. NFS, CephFS, AWS EFS).
+pvcAccessMode: ReadWriteOnce
